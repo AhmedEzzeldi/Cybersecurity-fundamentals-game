@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Club Banner</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@700;900&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  .banner {
+    width: 900px;
+    height: 420px;
+    background: #000;
+    border: 2px solid #00ff88;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 60px #00ff8840, inset 0 0 60px #00000080;
+  }
+
+  /* Animated grid background */
+  .grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,255,136,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,136,0.07) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: gridMove 8s linear infinite;
+  }
+
+  @keyframes gridMove {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(40px); }
+  }
+
+  /* Scanline overlay */
+  .scanlines {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.15) 2px,
+      rgba(0,0,0,0.15) 4px
+    );
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  /* Corner accents */
+  .corner {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-color: #00ff88;
+    border-style: solid;
+    z-index: 20;
+  }
+  .corner.tl { top: 12px; left: 12px; border-width: 3px 0 0 3px; }
+  .corner.tr { top: 12px; right: 12px; border-width: 3px 3px 0 0; }
+  .corner.bl { bottom: 12px; left: 12px; border-width: 0 0 3px 3px; }
+  .corner.br { bottom: 12px; right: 12px; border-width: 0 3px 3px 0; }
+
+  /* Glitch bar at top */
+  .top-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #00ff88, #00ccff, #00ff88, transparent);
+    animation: barSlide 3s ease-in-out infinite;
+  }
+  @keyframes barSlide {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; box-shadow: 0 0 20px #00ff88; }
+  }
+
+  /* Content */
+  .content {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 30px;
+    text-align: center;
+  }
+
+  .label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: #00ff88;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    opacity: 0.8;
+  }
+
+  .headline {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 68px;
+    line-height: 1;
+    color: #fff;
+    text-shadow:
+      0 0 20px rgba(0,255,136,0.6),
+      0 0 60px rgba(0,255,136,0.2);
+    letter-spacing: -1px;
+    position: relative;
+    animation: flicker 6s ease-in-out infinite;
+  }
+
+  .headline span {
+    color: #00ff88;
+    text-shadow:
+      0 0 20px #00ff88,
+      0 0 60px rgba(0,255,136,0.5);
+  }
+
+  @keyframes flicker {
+    0%, 94%, 98%, 100% { opacity: 1; }
+    96% { opacity: 0.85; }
+    97% { opacity: 1; }
+  }
+
+  .subtext {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: #00ccff;
+    letter-spacing: 3px;
+    margin-top: 14px;
+    text-transform: uppercase;
+  }
+
+  .tagline {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 18px;
+    letter-spacing: 2px;
+  }
+
+  /* Animated accent lines */
+  .line-left, .line-right {
+    position: absolute;
+    top: 50%;
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #00ff88);
+    transform: translateY(-50%);
+  }
+  .line-left { left: 50px; background: linear-gradient(90deg, transparent, #00ff88); }
+  .line-right { right: 50px; background: linear-gradient(90deg, #00ff88, transparent); }
+
+  /* Floating binary bits */
+  .bits {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 2;
+  }
+  .bit {
+    position: absolute;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: rgba(0,255,136,0.18);
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-20px); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(440px); opacity: 0; }
+  }
+
+  /* Lock icon */
+  .lock-icon {
+    font-size: 36px;
+    margin-bottom: 8px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+
+  .bottom-code {
+    position: absolute;
+    bottom: 16px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: rgba(0,255,136,0.3);
+    letter-spacing: 4px;
+  }
+</style>
+</head>
+<body>
+<div class="banner">
+  <div class="grid-bg"></div>
+  <div class="scanlines"></div>
+  <div class="top-bar"></div>
+
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+
+  <!-- Falling binary bits -->
+  <div class="bits" id="bits"></div>
+
+  <!-- Accent lines -->
+  <div class="line-left"></div>
+  <div class="line-right"></div>
+
+  <div class="content">
+    <div class="label">▸ Security Awareness Challenge ◂</div>
+    <div class="lock-icon">🔐</div>
+    <div class="headline">TEST YOUR<br><span>CYBER IQ</span></div>
+    <div class="subtext">Do You Have What It Takes?</div>
+    <div class="tagline">// Play · Crack · Defend · Level Up //</div>
+  </div>
+
+  <div class="bottom-code">SYS://CYBERCLUB.EVENT.INIT — ACCESS_GRANTED</div>
+</div>
+
+<script>
+  // Generate falling binary characters
+  const bitsContainer = document.getElementById('bits');
+  const chars = '01アイウエオ{}[]<>01';
+  for (let i = 0; i < 40; i++) {
+    const bit = document.createElement('div');
+    bit.classList.add('bit');
+    bit.style.left = Math.random() * 100 + '%';
+    bit.style.animationDuration = (4 + Math.random() * 8) + 's';
+    bit.style.animationDelay = (Math.random() * 8) + 's';
+    bit.style.fontSize = (9 + Math.random() * 6) + 'px';
+    setInterval(() => {
+      bit.textContent = chars[Math.floor(Math.random() * chars.length)];
+    }, 300 + Math.random() * 400);
+    bitsContainer.appendChild(bit);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Club — Activities</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@600;900&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #00ff88;
+  --blue: #00ccff;
+  --red: #ff3366;
+  --yellow: #ffd700;
+  --bg: #050a0f;
+  --card: #0a1520;
+  --border: rgba(0,255,136,0.25);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: #fff;
+  font-family: 'Share Tech Mono', monospace;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: var(--green); border-radius: 2px; }
+
+/* ── Grid BG ── */
+.grid-bg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0,255,136,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,136,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ── Nav ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(5,10,15,0.95);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  padding: 12px 24px;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+nav .brand {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 14px;
+  color: var(--green);
+  letter-spacing: 2px;
+  flex: 1;
+}
+nav button {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: rgba(255,255,255,0.5);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  padding: 6px 14px;
+  cursor: pointer;
+  border-radius: 2px;
+  letter-spacing: 1px;
+  transition: all 0.2s;
+}
+nav button:hover, nav button.active {
+  border-color: var(--green);
+  color: var(--green);
+  background: rgba(0,255,136,0.08);
+}
+
+/* ── Pages ── */
+.page { display: none; position: relative; z-index: 1; }
+.page.active { display: block; }
+
+/* ── HOME ── */
+.home-hero {
+  min-height: calc(100vh - 57px);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+.home-hero h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(36px, 8vw, 80px);
+  font-weight: 900;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 0 40px rgba(0,255,136,0.4);
+}
+.home-hero h1 span { color: var(--green); }
+.home-hero p {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 18px;
+  color: var(--blue);
+  letter-spacing: 3px;
+  margin-top: 16px;
+  text-transform: uppercase;
+}
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  max-width: 920px;
+  margin: 48px auto 0;
+  padding: 0 20px;
+}
+.game-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 28px 20px;
+  cursor: pointer;
+  transition: all 0.25s;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+.game-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--green);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+.game-card:hover { border-color: var(--green); background: rgba(0,255,136,0.05); transform: translateY(-3px); }
+.game-card:hover::before { transform: scaleX(1); }
+.game-card .icon { font-size: 32px; margin-bottom: 12px; }
+.game-card h3 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 13px;
+  color: var(--green);
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.game-card p { font-size: 11px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+.game-card .badge {
+  position: absolute; top: 12px; right: 12px;
+  font-size: 9px; padding: 3px 8px;
+  border: 1px solid rgba(0,204,255,0.4);
+  color: var(--blue);
+  border-radius: 2px;
+  letter-spacing: 1px;
+}
+
+/* ── Shared game styles ── */
+.game-wrap {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+.game-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.game-header .icon { font-size: 48px; margin-bottom: 12px; display: block; }
+.game-header h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(22px, 5vw, 36px);
+  color: var(--green);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+.game-header p { color: rgba(255,255,255,0.5); font-size: 13px; line-height: 1.7; }
+
+.score-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 10px 18px;
+  margin-bottom: 28px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+}
+.score-bar .score { color: var(--green); font-family: 'Orbitron', sans-serif; font-size: 14px; }
+
+.btn {
+  display: inline-block;
+  background: transparent;
+  border: 1px solid var(--green);
+  color: var(--green);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  padding: 12px 28px;
+  cursor: pointer;
+  letter-spacing: 2px;
+  border-radius: 2px;
+  transition: all 0.2s;
+  text-transform: uppercase;
+}
+.btn:hover { background: rgba(0,255,136,0.12); box-shadow: 0 0 20px rgba(0,255,136,0.2); }
+.btn.danger { border-color: var(--red); color: var(--red); }
+.btn.danger:hover { background: rgba(255,51,102,0.1); }
+.btn.info { border-color: var(--blue); color: var(--blue); }
+
+.result-box {
+  padding: 20px;
+  border-radius: 3px;
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.7;
+  display: none;
+}
+.result-box.correct { border: 1px solid var(--green); background: rgba(0,255,136,0.08); color: var(--green); }
+.result-box.wrong { border: 1px solid var(--red); background: rgba(255,51,102,0.08); color: var(--red); }
+.result-box.show { display: block; animation: fadeIn 0.3s; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── GAME 1: Phishing ── */
+.email-card {
+  background: #fff;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  color: #111;
+  font-family: Arial, sans-serif;
+}
+.email-header-bar {
+  background: #f0f0f0;
+  padding: 12px 18px;
+  border-bottom: 1px solid #ddd;
+  font-size: 12px;
+}
+.email-header-bar .field { margin-bottom: 4px; }
+.email-header-bar strong { color: #333; }
+.email-subject-bar {
+  background: #e8e8e8;
+  padding: 10px 18px;
+  font-weight: bold;
+  font-size: 14px;
+  border-bottom: 1px solid #ddd;
+}
+.email-body-area {
+  padding: 20px 18px;
+  font-size: 13px;
+  line-height: 1.7;
+  min-height: 120px;
+}
+.email-body-area a { color: #1a73e8; text-decoration: underline; }
+.email-body-area .logo-fake {
+  display: inline-block;
+  background: #1a73e8;
+  color: white;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 3px;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.vote-buttons { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+
+/* ── GAME 2: TRIVIA ── */
+.question-block {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 28px;
+  margin-bottom: 20px;
+}
+.question-block .q-number { font-size: 11px; color: var(--blue); letter-spacing: 2px; margin-bottom: 10px; }
+.question-block .q-text { font-family: 'Rajdhani', sans-serif; font-size: 20px; font-weight: 600; color: #fff; line-height: 1.4; margin-bottom: 20px; }
+.options { display: grid; gap: 10px; }
+.option-btn {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.8);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  padding: 14px 18px;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: all 0.2s;
+  letter-spacing: 0.5px;
+}
+.option-btn:hover:not(:disabled) { border-color: var(--green); color: var(--green); background: rgba(0,255,136,0.05); }
+.option-btn.correct-ans { border-color: var(--green); background: rgba(0,255,136,0.15); color: var(--green); }
+.option-btn.wrong-ans { border-color: var(--red); background: rgba(255,51,102,0.1); color: var(--red); }
+.option-btn:disabled { cursor: default; }
+
+.progress-row {
+  display: flex; gap: 6px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.progress-dot {
+  width: 28px; height: 6px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+  transition: background 0.3s;
+}
+.progress-dot.done { background: var(--green); }
+.progress-dot.current { background: var(--blue); }
+.progress-dot.wrong-dot { background: var(--red); }
+
+/* ── GAME 3: CIPHER ── */
+.cipher-display {
+  background: var(--card);
+  border: 1px solid var(--green);
+  border-radius: 4px;
+  padding: 28px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+.cipher-display .encoded {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(18px, 4vw, 28px);
+  color: var(--yellow);
+  letter-spacing: 4px;
+  word-break: break-all;
+  line-height: 1.5;
+  text-shadow: 0 0 20px rgba(255,215,0,0.4);
+}
+.cipher-display .hint { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 14px; }
+.cipher-controls {
+  display: flex; align-items: center; gap: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 20px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.cipher-controls label { font-size: 12px; color: rgba(255,255,255,0.5); }
+.shift-control { display: flex; align-items: center; gap: 10px; }
+.shift-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--green);
+  font-size: 18px;
+  width: 36px; height: 36px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+.shift-btn:hover { border-color: var(--green); background: rgba(0,255,136,0.1); }
+.shift-val {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 20px;
+  color: var(--green);
+  width: 36px; text-align: center;
+}
+.decoded-preview {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(14px, 3vw, 20px);
+  color: var(--blue);
+  letter-spacing: 3px;
+  word-break: break-all;
+  line-height: 1.5;
+  padding: 20px;
+  background: rgba(0,204,255,0.05);
+  border: 1px dashed rgba(0,204,255,0.3);
+  border-radius: 4px;
+  margin-bottom: 20px;
+  min-height: 70px;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+}
+.alphabet-row {
+  display: flex; flex-wrap: wrap; gap: 4px;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+.alpha-pair {
+  display: flex; flex-direction: column; align-items: center;
+  width: 32px;
+}
+.alpha-pair .orig { font-size: 10px; color: rgba(255,255,255,0.3); }
+.alpha-pair .shift { font-size: 11px; color: var(--yellow); font-weight: bold; }
+
+/* ── GAME 4: TRACKING ── */
+.info-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.info-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.info-card .ic-label { font-size: 10px; color: var(--blue); letter-spacing: 2px; margin-bottom: 8px; text-transform: uppercase; }
+.info-card .ic-value { font-family: 'Rajdhani', sans-serif; font-size: 15px; color: #fff; font-weight: 600; word-break: break-all; line-height: 1.4; }
+.info-card .ic-value.loading { color: rgba(255,255,255,0.3); animation: blink 1s infinite; }
+.info-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--green);
+}
+.reveal-progress {
+  height: 4px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 2px;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+.reveal-progress .fill {
+  height: 100%;
+  background: var(--green);
+  border-radius: 2px;
+  transition: width 0.5s;
+  box-shadow: 0 0 10px var(--green);
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.quiz-question {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+.quiz-question h4 { font-family: 'Rajdhani', sans-serif; font-size: 17px; font-weight: 600; margin-bottom: 14px; color: #fff; }
+.q-options { display: flex; flex-direction: column; gap: 8px; }
+.q-opt {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.7);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  padding: 10px 14px;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: all 0.2s;
+}
+.q-opt:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); }
+.q-opt.correct-ans { border-color: var(--green); color: var(--green); background: rgba(0,255,136,0.08); }
+.q-opt.wrong-ans { border-color: var(--red); color: var(--red); background: rgba(255,51,102,0.08); }
+
+/* ── End screen ── */
+.end-screen {
+  text-align: center;
+  padding: 60px 20px;
+}
+.end-screen .big-score {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 80px;
+  color: var(--green);
+  text-shadow: 0 0 40px rgba(0,255,136,0.5);
+  line-height: 1;
+}
+.end-screen .grade {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 28px;
+  letter-spacing: 3px;
+  margin: 12px 0 8px;
+  text-transform: uppercase;
+}
+.end-screen .comment { color: rgba(255,255,255,0.5); font-size: 13px; margin-bottom: 32px; }
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<nav>
+  <div class="brand">🔐 CYBER CLUB</div>
+  <button class="active" onclick="showPage('home')">HOME</button>
+  <button onclick="showPage('phishing')">① PHISHING</button>
+  <button onclick="showPage('trivia')">② TRIVIA</button>
+  <button onclick="showPage('cipher')">③ CIPHER</button>
+  <button onclick="showPage('tracking')">④ TRACKING</button>
+</nav>
+
+<!-- ════ HOME ════ -->
+<div class="page active" id="page-home">
+  <div class="home-hero">
+    <h1>TEST YOUR<br><span>CYBER IQ</span></h1>
+    <p>4 Challenges · Beginner Friendly · Pick Any Order</p>
+
+    <div class="games-grid">
+      <div class="game-card" onclick="showPage('phishing')">
+        <div class="badge">GAME 1</div>
+        <div class="icon">🕵️</div>
+        <h3>Spot the Phishing</h3>
+        <p>Can you tell a real email from a fake one? 5 rounds, earn points for each correct catch.</p>
+      </div>
+      <div class="game-card" onclick="showPage('trivia')">
+        <div class="badge">GAME 2</div>
+        <div class="icon">🧠</div>
+        <h3>Trivia Blitz</h3>
+        <p>10 fast cybersecurity questions. How much do you really know? Leaderboard glory awaits.</p>
+      </div>
+      <div class="game-card" onclick="showPage('cipher')">
+        <div class="badge">GAME 3</div>
+        <div class="icon">🔓</div>
+        <h3>Crack the Cipher</h3>
+        <p>A secret message is waiting. Use the Caesar cipher to crack it before time runs out.</p>
+      </div>
+      <div class="game-card" onclick="showPage('tracking')">
+        <div class="badge">GAME 4</div>
+        <div class="icon">🎭</div>
+        <h3>Are You Tracked?</h3>
+        <p>See what your browser reveals about you in real-time. Then test your privacy IQ.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ GAME 1: PHISHING ════ -->
+<div class="page" id="page-phishing">
+<div class="game-wrap">
+  <div class="game-header">
+    <span class="icon">🕵️</span>
+    <h2>Spot the Phishing Email</h2>
+    <p>Read each email carefully and decide — Real or Fake?<br>Watch for sketchy senders, urgency tactics, and suspicious links!</p>
+  </div>
+
+  <div class="score-bar">
+    <span>ROUND <span id="ph-round">1</span> / 5</span>
+    <span class="score">SCORE: <span id="ph-score">0</span></span>
+  </div>
+
+  <div id="ph-email-area"></div>
+  <div class="vote-buttons">
+    <button class="btn" onclick="phVote(false)">✅ REAL EMAIL</button>
+    <button class="btn danger" onclick="phVote(true)">🚨 PHISHING!</button>
+  </div>
+  <div class="result-box" id="ph-result"></div>
+  <div style="margin-top:20px; display:none;" id="ph-next-btn">
+    <button class="btn info" onclick="phNext()">NEXT EMAIL →</button>
+  </div>
+
+  <div style="display:none; text-align:center; padding:40px 0;" id="ph-end">
+    <div class="big-score" style="font-family:'Orbitron',sans-serif; font-size:60px; color:var(--green);"><span id="ph-final">0</span>/5</div>
+    <div style="font-family:'Rajdhani',sans-serif; font-size:22px; letter-spacing:2px; margin:10px 0;" id="ph-grade"></div>
+    <button class="btn" onclick="phReset()" style="margin-top:20px;">PLAY AGAIN</button>
+    <button class="btn info" onclick="showPage('trivia')" style="margin-left:12px; margin-top:20px;">NEXT GAME →</button>
+  </div>
+</div>
+</div>
+
+<!-- ════ GAME 2: TRIVIA ════ -->
+<div class="page" id="page-trivia">
+<div class="game-wrap">
+  <div class="game-header">
+    <span class="icon">🧠</span>
+    <h2>Cybersecurity Trivia</h2>
+    <p>10 questions. No Googling allowed! Answer fast and see your final score.</p>
+  </div>
+
+  <div class="progress-row" id="tr-progress"></div>
+  <div class="score-bar">
+    <span>QUESTION <span id="tr-qnum">1</span> / 10</span>
+    <span class="score">SCORE: <span id="tr-score">0</span></span>
+  </div>
+
+  <div id="tr-question-area"></div>
+  <div class="result-box" id="tr-result"></div>
+  <div style="margin-top:16px; display:none;" id="tr-next-btn">
+    <button class="btn info" onclick="trNext()">NEXT QUESTION →</button>
+  </div>
+
+  <div style="display:none; text-align:center; padding:40px 0;" id="tr-end">
+    <div style="font-family:'Orbitron',sans-serif; font-size:70px; color:var(--green); text-shadow:0 0 40px rgba(0,255,136,0.5);"><span id="tr-final">0</span>/10</div>
+    <div style="font-family:'Rajdhani',sans-serif; font-size:26px; letter-spacing:3px; margin:12px 0; text-transform:uppercase;" id="tr-grade"></div>
+    <div style="color:rgba(255,255,255,0.4); font-size:13px; margin-bottom:32px;" id="tr-comment"></div>
+    <button class="btn" onclick="trReset()">PLAY AGAIN</button>
+    <button class="btn info" onclick="showPage('cipher')" style="margin-left:12px;">NEXT GAME →</button>
+  </div>
+</div>
+</div>
+
+<!-- ════ GAME 3: CAESAR CIPHER ════ -->
+<div class="page" id="page-cipher">
+<div class="game-wrap">
+  <div class="game-header">
+    <span class="icon">🔓</span>
+    <h2>Crack the Caesar Cipher</h2>
+    <p>A secret message has been encoded. Use the shift dial to decode it.<br>Find the right shift number to reveal the hidden message!</p>
+  </div>
+
+  <div class="cipher-display">
+    <div style="font-size:11px; color:rgba(255,255,255,0.3); letter-spacing:3px; margin-bottom:12px;">ENCODED MESSAGE:</div>
+    <div class="encoded" id="ci-encoded"></div>
+    <div class="hint" id="ci-hint"></div>
+  </div>
+
+  <div class="cipher-controls">
+    <div>
+      <div class="label" style="font-size:11px; color:rgba(255,255,255,0.4); margin-bottom:6px;">SHIFT VALUE</div>
+      <div class="shift-control">
+        <button class="shift-btn" onclick="changeShift(-1)">−</button>
+        <div class="shift-val" id="ci-shift">0</div>
+        <button class="shift-btn" onclick="changeShift(1)">+</button>
+      </div>
+    </div>
+    <div style="flex:1; font-size:11px; color:rgba(255,255,255,0.3); line-height:1.7;">
+      A Caesar cipher shifts each letter by a fixed number.<br>
+      Try different shifts until words appear!
+    </div>
+  </div>
+
+  <div style="font-size:11px; color:rgba(255,255,255,0.3); letter-spacing:2px; margin-bottom:8px;">DECODING ATTEMPT:</div>
+  <div class="decoded-preview" id="ci-decoded">← ADJUST SHIFT TO DECODE</div>
+
+  <div class="alphabet-row" id="ci-alpha"></div>
+
+  <div class="result-box" id="ci-result"></div>
+  <div style="display:flex; gap:12px; margin-top:16px; flex-wrap:wrap;">
+    <button class="btn" onclick="checkCipher()">CHECK ANSWER</button>
+    <button class="btn danger" onclick="ciReset()">NEW MESSAGE</button>
+    <button class="btn info" onclick="showPage('tracking')" style="margin-left:auto;">NEXT GAME →</button>
+  </div>
+</div>
+</div>
+
+<!-- ════ GAME 4: TRACKING ════ -->
+<div class="page" id="page-tracking">
+<div class="game-wrap">
+  <div class="game-header">
+    <span class="icon">🎭</span>
+    <h2>Are You Being Tracked?</h2>
+    <p>Your browser reveals more about you than you think.<br>Watch what we can see — without asking for permission!</p>
+  </div>
+
+  <div class="reveal-progress">
+    <div class="fill" id="tr2-fill" style="width:0%"></div>
+  </div>
+
+  <div class="info-cards" id="tr2-cards">
+    <div class="info-card">
+      <div class="ic-label">🌐 Browser</div>
+      <div class="ic-value loading" id="tr2-browser">Detecting...</div>
+    </div>
+    <div class="info-card">
+      <div class="ic-label">💻 OS / Platform</div>
+      <div class="ic-value loading" id="tr2-os">Detecting...</div>
+    </div>
+    <div class="info-card">
+      <div class="ic-label">🖥️ Screen Size</div>
+      <div class="ic-value loading" id="tr2-screen">Detecting...</div>
+    </div>
+    <div class="info-card">
+      <div class="ic-label">🌍 Language</div>
+      <div class="ic-value loading" id="tr2-lang">Detecting...</div>
+    </div>
+    <div class="info-card">
+      <div class="ic-label">⏰ Timezone</div>
+      <div class="ic-value loading" id="tr2-tz">Detecting...</div>
+    </div>
+    <div class="info-card">
+      <div class="ic-label">🔋 Battery Level</div>
+      <div class="ic-value loading" id="tr2-battery">Detecting...</div>
+    </div>
+    <div class="info-card">
+      <div class="ic-label">📡 Online Status</div>
+      <div class="ic-value loading" id="tr2-online">Detecting...</div>
+    </div>
+    <div class="info-card">
+      <div class="ic-label">🎨 Color Depth</div>
+      <div class="ic-value loading" id="tr2-color">Detecting...</div>
+    </div>
+  </div>
+
+  <div style="background:rgba(255,51,102,0.06); border:1px solid rgba(255,51,102,0.25); border-radius:4px; padding:20px; margin-bottom:28px;">
+    <div style="color:var(--red); font-size:11px; letter-spacing:2px; margin-bottom:8px;">⚠️ THIS IS WHAT WEBSITES SEE WITHOUT ASKING</div>
+    <div style="color:rgba(255,255,255,0.5); font-size:12px; line-height:1.7;">
+      All of this info was collected just from your browser — no login, no permissions, no cookies needed.
+      Combine 5+ of these data points and websites can create a unique "fingerprint" to track you across the internet.
+    </div>
+  </div>
+
+  <div style="font-family:'Orbitron',sans-serif; font-size:13px; color:var(--green); letter-spacing:2px; margin-bottom:16px;">PRIVACY QUIZ</div>
+  <div id="tr2-quiz"></div>
+  <div class="result-box" id="tr2-result"></div>
+  <div style="margin-top:16px; display:none;" id="tr2-next-btn">
+    <button class="btn info" onclick="tr2Next()">NEXT QUESTION →</button>
+  </div>
+  <div style="display:none; text-align:center; padding:40px 0;" id="tr2-end">
+    <div style="font-size:40px; margin-bottom:16px;">🏆</div>
+    <div style="font-family:'Orbitron',sans-serif; font-size:50px; color:var(--green)"><span id="tr2-final">0</span>/4</div>
+    <div style="font-family:'Rajdhani',sans-serif; font-size:22px; letter-spacing:3px; margin:10px 0; text-transform:uppercase;" id="tr2-grade"></div>
+    <div style="color:rgba(255,255,255,0.4); font-size:13px; margin-bottom:32px;">All games complete! 🎉</div>
+    <button class="btn" onclick="showPage('home')">← BACK TO HOME</button>
+  </div>
+</div>
+</div>
+
+<script>
+// ── PAGE NAV ──────────────────────────────────────────────
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const navBtns = [...document.querySelectorAll('nav button')];
+  navBtns.forEach(b => { if (b.textContent.toLowerCase().includes(id.slice(0,3))) b.classList.add('active'); });
+  if (id === 'home') navBtns[0].classList.add('active');
+  window.scrollTo(0,0);
+  if (id === 'cipher') initCipher();
+  if (id === 'tracking') initTracking();
+}
+
+// ── GAME 1: PHISHING ─────────────────────────────────────
+const emails = [
+  {
+    isPhishing: false,
+    from: 'no-reply@github.com',
+    to: 'you@student.edu',
+    subject: 'Your GitHub account: New sign-in from Chrome on Windows',
+    body: `<p>Hi there,</p>
+<p>We noticed a new sign-in to your GitHub account.</p>
+<p><strong>Time:</strong> March 9, 2026 at 14:23 UTC<br>
+<strong>Device:</strong> Chrome on Windows 10<br>
+<strong>Location:</strong> Cairo, Egypt</p>
+<p>If this was you, no action is needed.</p>
+<p>If you don't recognize this sign-in, please <a href="#">secure your account</a> immediately.</p>
+<p>Thanks,<br>The GitHub Team</p>`
+  },
+  {
+    isPhishing: true,
+    from: 'security-alert@paypa1-support.com',
+    to: 'you@student.edu',
+    subject: '⚠️ URGENT: Your PayPal account has been SUSPENDED',
+    body: `<p>Dear Valued Customer,</p>
+<p>Your PayPal account has been <strong>temporarily suspended</strong> due to unusual activity detected.</p>
+<p>You must verify your identity within <strong style="color:red">24 HOURS</strong> or your account will be <strong>permanently closed</strong>.</p>
+<p>Click below to restore access immediately:</p>
+<p><a href="#" style="color:blue">👉 https://paypa1-verify.secure-login.xyz/restore</a></p>
+<p>Failure to comply will result in permanent account termination and funds being held for 180 days.</p>
+<p>PayPal Security Team</p>`
+  },
+  {
+    isPhishing: false,
+    from: 'alerts@amazon.com',
+    to: 'you@student.edu',
+    subject: 'Your Amazon order #112-3456789 has shipped',
+    body: `<p>Hello,</p>
+<p>Great news! Your order has shipped and is on its way.</p>
+<p><strong>Order #112-3456789</strong><br>
+Estimated delivery: <strong>March 11–13, 2026</strong></p>
+<p>Items:<br>
+– USB-C Hub (x1)<br>
+– Phone Stand (x1)</p>
+<p>Track your package in <a href="#">Your Orders</a> on Amazon.</p>
+<p>Thank you for shopping with us,<br>Amazon</p>`
+  },
+  {
+    isPhishing: true,
+    from: 'it-support@univers1ty-helpdesk.net',
+    to: 'all-students@student.edu',
+    subject: 'ACTION REQUIRED: Update your student email password NOW',
+    body: `<div class="logo-fake">UniMail</div>
+<p>Dear Student,</p>
+<p>Our systems have detected that your university email password is <strong>expired</strong>. Your account will be deactivated in <strong style="color:red">12 hours</strong>.</p>
+<p>To prevent loss of access to Canvas, grades, and financial aid portal, please update your password immediately:</p>
+<p><a href="#">➡ Click here to update password</a></p>
+<p><em>Note: This link expires in 1 hour. Do not share this email.</em></p>
+<p>— IT Support Desk</p>`
+  },
+  {
+    isPhishing: false,
+    from: 'noreply@spotify.com',
+    to: 'you@student.edu',
+    subject: 'Your Spotify receipt - March 2026',
+    body: `<p>Hi there,</p>
+<p>Thanks for being a Spotify Premium member!</p>
+<p>Here's your receipt for this month:</p>
+<p><strong>Plan:</strong> Premium Individual<br>
+<strong>Amount:</strong> $9.99<br>
+<strong>Date:</strong> March 1, 2026<br>
+<strong>Payment method:</strong> Visa ending in 4242</p>
+<p>Questions? Visit <a href="#">Spotify Support</a>.</p>
+<p>Thanks,<br>The Spotify Team</p>`
+  }
+];
+
+let phIndex = 0, phScore = 0;
+
+function phRender() {
+  const e = emails[phIndex];
+  document.getElementById('ph-round').textContent = phIndex + 1;
+  document.getElementById('ph-score').textContent = phScore;
+  document.getElementById('ph-result').className = 'result-box';
+  document.getElementById('ph-next-btn').style.display = 'none';
+  document.querySelectorAll('.vote-buttons .btn').forEach(b => b.disabled = false);
+
+  document.getElementById('ph-email-area').innerHTML = `
+    <div class="email-card">
+      <div class="email-header-bar">
+        <div class="field"><strong>From:</strong> ${e.from}</div>
+        <div class="field"><strong>To:</strong> ${e.to}</div>
+      </div>
+      <div class="email-subject-bar">${e.subject}</div>
+      <div class="email-body-area">${e.body}</div>
+    </div>
+  `;
+}
+
+function phVote(guessPhishing) {
+  const e = emails[phIndex];
+  const correct = guessPhishing === e.isPhishing;
+  if (correct) phScore++;
+  document.getElementById('ph-score').textContent = phScore;
+  document.querySelectorAll('.vote-buttons .btn').forEach(b => b.disabled = true);
+
+  const resultEl = document.getElementById('ph-result');
+  if (correct) {
+    resultEl.className = 'result-box correct show';
+    resultEl.innerHTML = e.isPhishing
+      ? `✅ CORRECT! That was a phishing email.<br><strong>Red flags:</strong> ${getPhFlags(phIndex)}`
+      : `✅ CORRECT! That was a real email. Legitimate companies use official domains and don't create panic.`;
+  } else {
+    resultEl.className = 'result-box wrong show';
+    resultEl.innerHTML = e.isPhishing
+      ? `❌ MISSED IT! That was a phishing email.<br><strong>Red flags you missed:</strong> ${getPhFlags(phIndex)}`
+      : `❌ That was actually a REAL email! Legitimate companies like Amazon and GitHub do send routine notifications.`;
+  }
+
+  if (phIndex < emails.length - 1) {
+    document.getElementById('ph-next-btn').style.display = 'block';
+  } else {
+    setTimeout(phShowEnd, 1200);
+  }
+}
+
+function getPhFlags(i) {
+  const flags = [
+    '',
+    'Sender domain "paypa1-support.com" (note the "1" instead of "l"), extreme urgency, suspicious link URL',
+    '',
+    'Domain "univers1ty-helpdesk.net" is not official, pressure tactics, 12-hour deadline threat',
+    ''
+  ];
+  return flags[i];
+}
+
+function phNext() {
+  phIndex++;
+  phRender();
+}
+
+function phShowEnd() {
+  document.getElementById('ph-email-area').style.display = 'none';
+  document.querySelector('.vote-buttons').style.display = 'none';
+  document.getElementById('ph-result').style.display = 'none';
+  document.getElementById('ph-next-btn').style.display = 'none';
+  document.getElementById('ph-final').textContent = phScore;
+  const grades = ['Keep learning! 📚', 'Getting there! 🙂', 'Not bad! 👍', 'Good eye! 🔍', 'Sharp instincts! 🎯', 'Phishing Pro! 🏆'];
+  document.getElementById('ph-grade').textContent = grades[phScore];
+  document.getElementById('ph-end').style.display = 'block';
+}
+
+function phReset() {
+  phIndex = 0; phScore = 0;
+  document.getElementById('ph-email-area').style.display = 'block';
+  document.querySelector('.vote-buttons').style.display = 'flex';
+  document.getElementById('ph-end').style.display = 'none';
+  phRender();
+}
+
+phRender();
+
+// ── GAME 2: TRIVIA ────────────────────────────────────────
+const questions = [
+  { q: "What does HTTPS stand for?", opts: ["HyperText Transfer Protocol Secure","High Traffic Protocol System","Hosting & Transfer Page Service","Hybrid Tech Protection Standard"], ans: 0, exp: "HTTPS = HyperText Transfer Protocol Secure. The 'S' means the connection is encrypted using SSL/TLS." },
+  { q: "True or False: Public WiFi is always safe if a website uses HTTPS.", opts: ["True — HTTPS encrypts everything","False — attackers can still intercept data","True — public WiFi is monitored by ISPs","False — only .gov sites are safe"], ans: 1, exp: "Even with HTTPS, attackers on public WiFi can still see which sites you visit. Always use a VPN on public networks." },
+  { q: "What is a VPN primarily used for?", opts: ["Speed up your internet","Block ads and pop-ups","Encrypt your traffic and hide your IP","Download files faster"], ans: 2, exp: "A VPN (Virtual Private Network) encrypts your internet traffic and masks your IP, protecting your privacy." },
+  { q: "Which of these is the STRONGEST password?", opts: ["password123","John1990!","Tr0ub4dor&3!","ILOVEMYCAT"], ans: 2, exp: "Strong passwords are long, mix uppercase/lowercase/numbers/symbols, and avoid obvious personal info." },
+  { q: "What is 'social engineering' in cybersecurity?", opts: ["Building social media apps","Manipulating people into revealing info","Writing social media bots","Hacking through network cables"], ans: 1, exp: "Social engineering tricks people psychologically — like phishing emails — rather than breaking technical systems." },
+  { q: "What does 2FA (Two-Factor Authentication) add?", opts: ["A faster login","A second layer of verification","Automatic password changes","An encrypted username"], ans: 1, exp: "2FA requires something you know (password) AND something you have (phone code), making accounts much harder to hack." },
+  { q: "A 'zero-day' vulnerability means:", opts: ["A bug discovered on midnight","A flaw with no patch available yet","A slow server response","An expired security certificate"], ans: 1, exp: "Zero-day means the developer has had zero days to fix it — it's a vulnerability unknown to the vendor, making it dangerous." },
+  { q: "What is 'ransomware'?", opts: ["Software that speeds up your PC","Malware that locks your files and demands payment","A type of firewall","An anti-virus tool"], ans: 1, exp: "Ransomware encrypts your files and demands payment (usually cryptocurrency) to restore access." },
+  { q: "Which is a sign your email has been hacked?", opts: ["You receive a newsletter","Your sent folder has emails you didn't send","Your inbox is empty","You got a software update"], ans: 1, exp: "Sent emails you don't recognize are a clear sign someone has access to your account. Change your password immediately!" },
+  { q: "What is 'end-to-end encryption'?", opts: ["Encryption only on the sender's device","Messages encrypted so only sender & receiver can read them","Encrypting files before deleting them","A type of network firewall"], ans: 1, exp: "E2E encryption means only the two people communicating can read messages — not even the service provider." }
+];
+
+let trIndex = 0, trScore = 0, trAnswered = [];
+
+function trRender() {
+  document.getElementById('tr-qnum').textContent = trIndex + 1;
+  document.getElementById('tr-score').textContent = trScore;
+  document.getElementById('tr-result').className = 'result-box';
+  document.getElementById('tr-next-btn').style.display = 'none';
+
+  const prog = document.getElementById('tr-progress');
+  prog.innerHTML = '';
+  questions.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'progress-dot';
+    if (i < trIndex) dot.classList.add(trAnswered[i] ? 'done' : 'wrong-dot');
+    else if (i === trIndex) dot.classList.add('current');
+    prog.appendChild(dot);
+  });
+
+  const q = questions[trIndex];
+  document.getElementById('tr-question-area').innerHTML = `
+    <div class="question-block">
+      <div class="q-number">QUESTION ${trIndex+1} OF 10</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options">
+        ${q.opts.map((o,i) => `<button class="option-btn" onclick="trAnswer(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function trAnswer(choice) {
+  const q = questions[trIndex];
+  const correct = choice === q.ans;
+  if (correct) { trScore++; document.getElementById('tr-score').textContent = trScore; }
+  trAnswered[trIndex] = correct;
+
+  document.querySelectorAll('.option-btn').forEach((b,i) => {
+    b.disabled = true;
+    if (i === q.ans) b.classList.add('correct-ans');
+    else if (i === choice && !correct) b.classList.add('wrong-ans');
+  });
+
+  const resultEl = document.getElementById('tr-result');
+  resultEl.className = `result-box ${correct ? 'correct' : 'wrong'} show`;
+  resultEl.innerHTML = `${correct ? '✅ Correct!' : '❌ Not quite.'} ${q.exp}`;
+
+  if (trIndex < questions.length - 1) {
+    document.getElementById('tr-next-btn').style.display = 'block';
+  } else {
+    setTimeout(trShowEnd, 1400);
+  }
+
+  // update progress dots
+  const dots = document.querySelectorAll('.progress-dot');
+  if (dots[trIndex]) {
+    dots[trIndex].classList.remove('current');
+    dots[trIndex].classList.add(correct ? 'done' : 'wrong-dot');
+  }
+}
+
+function trNext() { trIndex++; trRender(); }
+
+function trShowEnd() {
+  document.getElementById('tr-question-area').style.display = 'none';
+  document.getElementById('tr-result').style.display = 'none';
+  document.getElementById('tr-next-btn').style.display = 'none';
+  document.getElementById('tr-final').textContent = trScore;
+  const g = trScore >= 9 ? ['Cyber Expert! 🏆','You could work in security!'] : trScore >= 7 ? ['Sharp Mind! 🎯','Great knowledge base!'] : trScore >= 5 ? ['Cyber Curious! 🔍','Keep exploring security!'] : ['Beginner Mode! 📚','Time to learn more!'];
+  document.getElementById('tr-grade').textContent = g[0];
+  document.getElementById('tr-comment').textContent = g[1];
+  document.getElementById('tr-end').style.display = 'block';
+}
+
+function trReset() {
+  trIndex = 0; trScore = 0; trAnswered = [];
+  document.getElementById('tr-question-area').style.display = 'block';
+  document.getElementById('tr-end').style.display = 'none';
+  trRender();
+}
+
+trRender();
+
+// ── GAME 3: CIPHER ────────────────────────────────────────
+const cipherMessages = [
+  { plain: "YOU ARE A HACKER NOW", shift: 3, hint: "Shift = 3 (classic Caesar!)" },
+  { plain: "CYBERSECURITY IS FUN", shift: 7, hint: "Shift is a lucky number..." },
+  { plain: "HACK THE PLANET", shift: 13, hint: "ROT13 — shift by half the alphabet!" },
+  { plain: "STAY SAFE ONLINE", shift: 5, hint: "Think of your five fingers..." },
+  { plain: "KNOWLEDGE IS POWER", shift: 10, hint: "A perfect ten!" }
+];
+
+let ciCurrentShift = 0, ciMessageIndex = 0;
+
+function encode(text, shift) {
+  return text.split('').map(c => {
+    if (c >= 'A' && c <= 'Z') return String.fromCharCode((c.charCodeAt(0) - 65 + shift) % 26 + 65);
+    return c;
+  }).join('');
+}
+
+function initCipher() {
+  ciCurrentShift = 0;
+  document.getElementById('ci-shift').textContent = ciCurrentShift;
+  document.getElementById('ci-result').className = 'result-box';
+  const msg = cipherMessages[ciMessageIndex];
+  document.getElementById('ci-encoded').textContent = encode(msg.plain, msg.shift);
+  document.getElementById('ci-hint').textContent = '💡 Hint: ' + msg.hint;
+  updateDecoded();
+  renderAlpha();
+}
+
+function changeShift(delta) {
+  ciCurrentShift = ((ciCurrentShift + delta) % 26 + 26) % 26;
+  document.getElementById('ci-shift').textContent = ciCurrentShift;
+  document.getElementById('ci-result').className = 'result-box';
+  updateDecoded();
+  renderAlpha();
+}
+
+function updateDecoded() {
+  const msg = cipherMessages[ciMessageIndex];
+  const encoded = encode(msg.plain, msg.shift);
+  if (ciCurrentShift === 0) {
+    document.getElementById('ci-decoded').textContent = '← ADJUST SHIFT TO DECODE';
+    document.getElementById('ci-decoded').style.color = 'rgba(0,204,255,0.3)';
+  } else {
+    const decoded = encode(encoded, 26 - ciCurrentShift);
+    document.getElementById('ci-decoded').textContent = decoded;
+    document.getElementById('ci-decoded').style.color = decoded === msg.plain ? 'var(--green)' : 'var(--blue)';
+  }
+}
+
+function renderAlpha() {
+  const container = document.getElementById('ci-alpha');
+  container.innerHTML = 'A'.repeat(26).split('').map((_,i) => {
+    const orig = String.fromCharCode(65 + i);
+    const shifted = String.fromCharCode((i + (26 - ciCurrentShift)) % 26 + 65);
+    return `<div class="alpha-pair"><div class="orig">${orig}</div><div class="shift">${ciCurrentShift ? shifted : '?'}</div></div>`;
+  }).join('');
+}
+
+function checkCipher() {
+  const msg = cipherMessages[ciMessageIndex];
+  const encoded = encode(msg.plain, msg.shift);
+  const decoded = ciCurrentShift ? encode(encoded, 26 - ciCurrentShift) : '';
+  const resultEl = document.getElementById('ci-result');
+
+  if (decoded === msg.plain) {
+    resultEl.className = 'result-box correct show';
+    resultEl.innerHTML = `🎉 You cracked it! The message was: <strong>${msg.plain}</strong><br>Shift value: ${ciCurrentShift === 26 - msg.shift ? msg.shift : 26 - ciCurrentShift} — Well done, hacker! 🔓`;
+  } else {
+    resultEl.className = 'result-box wrong show';
+    resultEl.innerHTML = `❌ Not quite. The decoded text doesn't match a real message yet. Keep adjusting the shift!`;
+  }
+}
+
+function ciReset() {
+  ciMessageIndex = (ciMessageIndex + 1) % cipherMessages.length;
+  initCipher();
+}
+
+// ── GAME 4: TRACKING ─────────────────────────────────────
+const privacyQ = [
+  { q: "Which of these browser settings gives you the MOST privacy?", opts:["'Do Not Track' enabled","Private/Incognito mode","Using a VPN","Clearing cookies monthly"], ans: 2, exp:"A VPN is the most effective — it encrypts traffic and hides your IP. 'Do Not Track' is often ignored by websites, and incognito only hides local history." },
+  { q: "Browser fingerprinting is dangerous because:", opts:["It steals your passwords","It identifies you even without cookies","It installs malware","It slows down your browser"], ans: 1, exp:"Browser fingerprinting combines your settings, screen size, fonts, and OS to build a unique ID — no cookies needed, very hard to block." },
+  { q: "What does a website see when you visit it?", opts:["Only your name","Nothing without login","Your IP, browser, OS, location estimate, and more","Only your email"], ans: 2, exp:"Websites automatically receive your IP address, browser type, OS, screen resolution, language, and more — all without you clicking anything." },
+  { q: "Which tool best protects against browser tracking?", opts:["Antivirus software","Browser extensions like uBlock Origin","Windows Defender","Password manager"], ans: 1, exp:"uBlock Origin blocks trackers and ads. Combined with a VPN and Firefox or Brave browser, you significantly reduce tracking exposure." }
+];
+
+let tr2Index = 0, tr2Score = 0;
+let tr2Revealed = 0;
+const tr2Total = 8;
+
+function initTracking() {
+  tr2Revealed = 0;
+  document.getElementById('tr2-fill').style.width = '0%';
+  tr2RenderQuiz();
+
+  const reveals = [
+    ['tr2-browser', () => {
+      const ua = navigator.userAgent;
+      if (ua.includes('Chrome') && !ua.includes('Edg')) return 'Google Chrome';
+      if (ua.includes('Firefox')) return 'Mozilla Firefox';
+      if (ua.includes('Safari') && !ua.includes('Chrome')) return 'Apple Safari';
+      if (ua.includes('Edg')) return 'Microsoft Edge';
+      return 'Unknown Browser';
+    }],
+    ['tr2-os', () => {
+      const p = navigator.platform || navigator.userAgentData?.platform || 'Unknown';
+      if (navigator.userAgent.includes('Win')) return 'Windows';
+      if (navigator.userAgent.includes('Mac')) return 'macOS';
+      if (navigator.userAgent.includes('Linux')) return 'Linux';
+      if (navigator.userAgent.includes('Android')) return 'Android';
+      if (navigator.userAgent.includes('iPhone') || navigator.userAgent.includes('iPad')) return 'iOS';
+      return p;
+    }],
+    ['tr2-screen', () => `${screen.width} × ${screen.height} px`],
+    ['tr2-lang', () => navigator.language || 'Unknown'],
+    ['tr2-tz', () => Intl.DateTimeFormat().resolvedOptions().timeZone],
+    ['tr2-battery', async () => {
+      try {
+        const b = await navigator.getBattery();
+        return `${Math.round(b.level * 100)}% (${b.charging ? 'Charging ⚡' : 'Discharging'})`;
+      } catch { return 'Not available'; }
+    }],
+    ['tr2-online', () => navigator.onLine ? '✅ Online' : '❌ Offline'],
+    ['tr2-color', () => `${screen.colorDepth}-bit color`]
+  ];
+
+  reveals.forEach(([id, fn], i) => {
+    setTimeout(async () => {
+      const el = document.getElementById(id);
+      el.textContent = await fn();
+      el.classList.remove('loading');
+      tr2Revealed++;
+      document.getElementById('tr2-fill').style.width = (tr2Revealed / tr2Total * 100) + '%';
+    }, 400 + i * 350);
+  });
+}
+
+function tr2RenderQuiz() {
+  if (tr2Index >= privacyQ.length) return;
+  const q = privacyQ[tr2Index];
+  document.getElementById('tr2-quiz').innerHTML = `
+    <div class="quiz-question">
+      <h4>Q${tr2Index + 1}: ${q.q}</h4>
+      <div class="q-options">
+        ${q.opts.map((o,i) => `<button class="q-opt" onclick="tr2Answer(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}
+      </div>
+    </div>
+  `;
+  document.getElementById('tr2-result').className = 'result-box';
+  document.getElementById('tr2-next-btn').style.display = 'none';
+}
+
+function tr2Answer(choice) {
+  const q = privacyQ[tr2Index];
+  const correct = choice === q.ans;
+  if (correct) tr2Score++;
+
+  document.querySelectorAll('.q-opt').forEach((b,i) => {
+    b.disabled = true;
+    if (i === q.ans) b.classList.add('correct-ans');
+    else if (i === choice && !correct) b.classList.add('wrong-ans');
+  });
+
+  const resultEl = document.getElementById('tr2-result');
+  resultEl.className = `result-box ${correct ? 'correct' : 'wrong'} show`;
+  resultEl.innerHTML = `${correct ? '✅ Correct!' : '❌ Not quite.'} ${q.exp}`;
+
+  if (tr2Index < privacyQ.length - 1) {
+    document.getElementById('tr2-next-btn').style.display = 'block';
+  } else {
+    setTimeout(tr2ShowEnd, 1400);
+  }
+}
+
+function tr2Next() { tr2Index++; tr2RenderQuiz(); }
+
+function tr2ShowEnd() {
+  document.getElementById('tr2-quiz').style.display = 'none';
+  document.getElementById('tr2-result').style.display = 'none';
+  document.getElementById('tr2-next-btn').style.display = 'none';
+  document.getElementById('tr2-final').textContent = tr2Score;
+  const g = tr2Score >= 4 ? 'Privacy Champion! 🛡️' : tr2Score >= 3 ? 'Privacy Aware! 🔍' : tr2Score >= 2 ? 'Getting There! 📚' : 'Time to Learn! 💡';
+  document.getElementById('tr2-grade').textContent = g;
+  document.getElementById('tr2-end').style.display = 'block';
+}
+</script>
+<div style="
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 200;
+  background: rgba(5,10,15,0.97);
+  border-top: 1px solid rgba(0,255,136,0.15);
+  padding: 8px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  backdrop-filter: blur(10px);
+">
+  <span style="color: rgba(0,255,136,0.4); font-size: 11px; letter-spacing: 1px;">▸</span>
+  <span style="font-family: 'Share Tech Mono', monospace; font-size: 11px; color: rgba(255,255,255,0.35); letter-spacing: 1px;">
+    Designed by
+  </span>
+  <span style="font-family: 'Orbitron', sans-serif; font-size: 11px; color: var(--green); letter-spacing: 2px;">
+    Ahmed Elaraby
+  </span>
+  <span style="color: rgba(0,255,136,0.25); font-size: 11px;">|</span>
+  <span style="font-family: 'Share Tech Mono', monospace; font-size: 11px; color: rgba(255,255,255,0.25); letter-spacing: 1px;">
+    Co-founder · CS Club · 4th Year CSC
+  </span>
+  <span style="color: rgba(0,255,136,0.4); font-size: 11px; letter-spacing: 1px;">◂</span>
+</div>
+
+</body>
+</html>
